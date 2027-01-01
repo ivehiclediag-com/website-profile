@@ -5,7 +5,7 @@ Company website for [ivehiclediag.com](https://ivehiclediag.com): diagnostics fo
 - `index.html`: page content and vehicle drawings
 - `assets/style.css`: design
 - `assets/app.js`: interactive truck, car and electric car demo, including the example fault codes
-- `assets/brand/`: logo files, for dark and light backgrounds
+- `assets/brand/`: flat logo (SVG) for dark and light backgrounds, and the 3D logo (WebP, PNG)
 - `CNAME`: custom domain for GitHub Pages
 
 Preview locally with `python3 -m http.server`, then open http://localhost:8000.
