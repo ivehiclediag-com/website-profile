@@ -19,6 +19,16 @@ const VEHICLES = {
       ["Exhaust", 700, 318, "P0420", "OBD-II", "Catalytic converter is underperforming", "Exhaust gas is not being cleaned as well as expected. A sensor or leak can cause the same code.", "Exhaust leaks and oxygen sensor readings before replacing the converter."],
       ["Vehicle network", 560, 285, "U0121", "OBD-II", "No contact with the ABS unit", "Other control units cannot reach the ABS unit over the network.", "ABS fuse, its power supply and the network wiring."]
     ]
+  },
+  ev: {
+    bus: 285, label: "Side view of an electric car showing its battery pack, motor and high-voltage cable",
+    systems: [
+      ["Battery", 615, 311, "P0A80", "OBD-II", "High-voltage battery needs attention", "The car has detected that the battery pack is worn or its cells are out of balance. Range and power may drop.", "Compare cell voltages and battery cooling before replacing the pack."],
+      ["Insulation", 782, 306, "P0AA6", "OBD-II", "High-voltage insulation fault", "Electricity may be leaking from the high-voltage system. Do not touch orange cables or open covers.", "Stop using the car. Only a technician trained for high voltage should test it."],
+      ["Motor cooling", 796, 250, "P0A93", "OBD-II", "Inverter cooling is not working properly", "The electronics that drive the motor may get too hot, so the car can reduce power.", "Coolant level, leaks and the electric coolant pump."],
+      ["12 V supply", 318, 232, "P0A94", "OBD-II", "12 V converter is underperforming", "The converter that charges the small 12 V battery is not working as expected. The car may not start.", "Condition of the 12 V battery and its connections."],
+      ["Vehicle network", 480, 262, "U0111", "OBD-II", "No contact with the battery control unit", "Other control units cannot reach the unit that manages the high-voltage battery.", "12 V supply to the unit, its connectors and the network wiring."]
+    ]
   }
 };
 
@@ -35,8 +45,7 @@ function draw() {
   $("stage").setAttribute("aria-label", v.label);
   $("vehicle").setAttribute("href", "#" + kind);
   $("livery").style.display = kind === "truck" ? "" : "none";
-  $("livery").setAttribute("x", small ? 502 : 748);
-  $("livery").style.fontSize = small ? "44px" : "";
+  $("livery").setAttribute("transform", small ? "translate(356 182) scale(.395)" : "translate(520 184) scale(.62)");
   document.querySelectorAll(".switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === kind));
 
   const xs = v.systems.map(a => a[1]);
