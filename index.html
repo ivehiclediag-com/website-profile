@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iVehicleDiag: vehicle diagnostics software for cars and trucks</title>
+<meta name="description" content="iVehicleDiag develops diagnostics software for cars and trucks, and offers services in embedded software, AI, DevOps and software testing.">
+<link rel="canonical" href="https://ivehiclediag.com/">
+<meta property="og:title" content="iVehicleDiag">
+<meta property="og:description" content="Diagnostics software for cars and trucks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ivehiclediag.com/">
+<meta property="og:image" content="https://ivehiclediag.com/assets/share.png">
+<meta name="theme-color" content="#0b3c49">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shared vehicle drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset=".55" stop-color="#f2b705"/><stop offset="1" stop-color="#c98f00"/></linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d3dfe2"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe0e8"/><stop offset=".5" stop-color="#5e909d"/><stop offset="1" stop-color="#2c5a68"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8ea"/><stop offset=".5" stop-color="#9fb3b8"/><stop offset="1" stop-color="#6b8288"/></linearGradient>
+    <symbol id="wheel" viewBox="-50 -50 100 100">
+      <circle r="49" fill="#16242a"/><circle r="44" fill="none" stroke="#2c3f46" stroke-width="2"/>
+      <circle r="31" fill="url(#steel)"/><circle r="26" fill="#7f969c"/>
+      <g fill="#33484f"><circle cx="0" cy="-18" r="5"/><circle cx="17" cy="-6" r="5"/><circle cx="11" cy="15" r="5"/><circle cx="-11" cy="15" r="5"/><circle cx="-17" cy="-6" r="5"/></g>
+      <circle r="9" fill="#dfe8ea"/><circle r="4" fill="#6b8288"/>
+    </symbol>
+    <symbol id="truck" viewBox="0 0 1200 420">
+      <ellipse cx="610" cy="384" rx="570" ry="10" fill="#04232c" opacity=".45"/>
+      <!-- chassis -->
+      <rect x="120" y="292" width="470" height="16" rx="3" fill="#2a3d44"/>
+      <rect x="560" y="300" width="580" height="12" fill="#2a3d44"/>
+      <!-- trailer -->
+      <rect x="338" y="44" width="820" height="246" rx="6" fill="url(#box)"/>
+      <rect x="338" y="44" width="820" height="10" rx="4" fill="#9fb3b8"/>
+      <rect x="338" y="276" width="820" height="18" fill="#8ea4aa"/>
+      <g stroke="#b9c9cd" stroke-width="2"><path d="M420 56V276M502 56V276M584 56V276M666 56V276M748 56V276M830 56V276M912 56V276M994 56V276M1076 56V276"/></g>
+      <g fill="#f08a24"><rect x="470" y="282" width="14" height="6"/><rect x="650" y="282" width="14" height="6"/><rect x="800" y="282" width="14" height="6"/><rect x="985" y="282" width="14" height="6"/></g>
+      <rect x="1146" y="268" width="12" height="24" fill="#d62839"/>
+      <rect x="1120" y="310" width="34" height="34" rx="2" fill="#2a3d44"/>
+      <path d="M640 312V356M662 312V356M632 358H670" stroke="#6b8288" stroke-width="7"/>
+      <rect x="690" y="316" width="110" height="34" rx="3" fill="#8ea4aa"/>
+      <!-- cab -->
+      <path d="M58 306 L54 222 Q54 205 60 190 L88 92 Q95 64 122 54 L240 22 Q280 14 292 40 L300 70 V306 Z" fill="url(#paint)"/>
+      <path d="M122 54 L240 22 Q280 14 292 40 L300 70 L112 76 Z" fill="#ffe08a"/>
+      <path d="M60 190 L88 92 L104 92 L80 190 Z" fill="url(#glass)"/>
+      <path d="M110 180 L130 104 Q133 96 142 96 H208 V180 Z" fill="url(#glass)"/>
+      <path d="M150 96 L128 180 H146 L168 96 Z" fill="#fff" opacity=".28"/>
+      <rect x="228" y="100" width="52" height="58" rx="8" fill="url(#glass)"/>
+      <path d="M102 284 V188 L126 92 H216 V284" fill="none" stroke="#a87700" stroke-width="2.5"/>
+      <rect x="186" y="200" width="22" height="7" rx="3" fill="#5c4300"/>
+      <path d="M56 226 H300" stroke="#a87700" stroke-width="2" opacity=".55"/>
+      <path d="M78 96 L64 96 Q56 98 56 108 V150 Q56 156 62 156 H72 Z" fill="#16242a"/>
+      <path d="M50 306 L54 262 H98 V306 Q98 326 82 336 H62 Q48 330 50 306Z" fill="#2a3d44"/>
+      <path d="M52 270 H82 L76 288 H51 Z" fill="#fff6d6"/>
+      <rect x="54" y="312" width="22" height="9" rx="4" fill="#ffd24a"/>
+      <path d="M104 306 Q108 262 160 262 Q212 262 216 306 Z" fill="#16242a"/>
+      <!-- side skirt: tank and exhaust box -->
+      <rect x="236" y="290" width="74" height="58" rx="6" fill="#2a3d44"/>
+      <rect x="318" y="292" width="100" height="56" rx="14" fill="url(#steel)"/>
+      <path d="M344 292V348M392 292V348" stroke="#6b8288" stroke-width="4"/>
+      <path d="M438 300 Q446 284 494 284 Q542 284 550 300 Z" fill="#16242a"/>
+      <use href="#wheel" x="113" y="291" width="94" height="94"/>
+      <use href="#wheel" x="447" y="291" width="94" height="94"/>
+      <use href="#wheel" x="820" y="295" width="90" height="90"/>
+      <use href="#wheel" x="920" y="295" width="90" height="90"/>
+      <use href="#wheel" x="1020" y="295" width="90" height="90"/>
+    </symbol>
+    <symbol id="car" viewBox="0 0 1200 420">
+      <ellipse cx="600" cy="384" rx="430" ry="10" fill="#04232c" opacity=".45"/>
+      <path d="M190 322 Q172 318 172 292 Q172 246 206 230 Q280 200 400 192 L500 118 Q530 96 580 94 H742 Q792 94 830 120 L934 192 Q1012 200 1024 236 L1032 296 Q1032 320 1012 324 L930 330 H300 Z" fill="url(#paint)"/>
+      <path d="M206 230 Q280 200 400 192 L934 192 Q1000 198 1018 222 Q700 206 206 230Z" fill="#ffe08a" opacity=".8"/>
+      <path d="M436 192 L516 130 Q540 112 580 111 H630 V192 Z" fill="url(#glass)"/>
+      <path d="M648 111 H740 Q780 111 812 132 L888 192 H648 Z" fill="url(#glass)"/>
+      <path d="M540 118 L470 192 H500 L572 112 Z" fill="#fff" opacity=".28"/>
+      <path d="M430 200 L424 300 Q426 312 440 312 H632 V200 M640 200 V312 H776 Q800 262 846 246 L862 200" fill="none" stroke="#a87700" stroke-width="2.5"/>
+      <rect x="586" y="222" width="34" height="8" rx="4" fill="#5c4300"/><rect x="800" y="220" width="34" height="8" rx="4" fill="#5c4300"/>
+      <path d="M440 176 q-26 -4 -32 10 q0 12 14 12 h22z" fill="#16242a"/>
+      <path d="M184 250 Q206 226 262 222 Q250 250 186 262Z" fill="#fff6d6"/>
+      <path d="M1022 232 Q986 222 962 224 Q974 250 1028 256Z" fill="#d62839"/>
+      <path d="M173 284 H236 V322 H190 Q172 318 173 284Z" fill="#2a3d44"/>
+      <path d="M400 318 H776 V334 H400Z M952 300 H1032 Q1032 322 1012 326 H952Z" fill="#2a3d44"/>
+      <path d="M252 326 A76 76 0 0 1 404 326Z M782 326 A76 76 0 0 1 934 326Z" fill="#16242a"/>
+      <use href="#wheel" x="264" y="256" width="128" height="128"/>
+      <use href="#wheel" x="794" y="256" width="128" height="128"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="iVehicleDiag, home">
+    <svg viewBox="0 0 44 30" aria-hidden="true"><path d="M6 2H38Q42 2 41 6L37 25Q36 28 33 28H11Q8 28 7 25L3 6Q2 2 6 2Z" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="#f2b705"><circle cx="12" cy="10" r="2"/><circle cx="18.7" cy="10" r="2"/><circle cx="25.3" cy="10" r="2"/><circle cx="32" cy="10" r="2"/><circle cx="14" cy="20" r="2"/><circle cx="19.3" cy="20" r="2"/><circle cx="24.7" cy="20" r="2"/><circle cx="30" cy="20" r="2"/></g></svg>
+    <span>iVehicleDiag</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#about">About</a><a href="#product">Product</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-head">
+    <h1>Know what the vehicle is telling you</h1>
+    <p>We are building diagnostics software that reads fault codes from cars and trucks and explains them in plain language.</p>
+  </div>
+
+  <div class="wrap bay">
+    <div class="switch" role="group" aria-label="Vehicle">
+      <button type="button" data-v="truck" aria-pressed="true">Truck</button>
+      <button type="button" data-v="car" aria-pressed="false">Car</button>
+    </div>
+    <svg id="stage" viewBox="0 0 1200 420" role="img" aria-label="Side view of a truck and trailer with its electronic systems marked">
+      <use id="vehicle" href="#truck" width="1200" height="420"/>
+      <text id="livery" x="748" y="184" text-anchor="middle">iVehicleDiag</text>
+      <path id="harness" fill="none"/>
+      <path id="live" fill="none"/>
+      <g id="nodes"></g>
+    </svg>
+    <div class="systems" id="systems" role="group" aria-label="Vehicle systems"></div>
+    <div class="readout" aria-live="polite">
+      <div><p class="code" id="r-code"></p><p class="std" id="r-std"></p></div>
+      <div><h2 id="r-title"></h2><p id="r-text"></p></div>
+      <div><h3>Check first</h3><p id="r-check"></p></div>
+    </div>
+    <p class="note">Select a system to see an example fault. This is a demonstration, not live vehicle data.</p>
+  </div>
+</section>
+
+<section class="about wrap" id="about">
+  <h2>About us</h2>
+  <div class="cols">
+    <p class="lead">iVehicleDiag is a software company focused on one problem: modern vehicles know what is wrong with them, but they say it in code.</p>
+    <div>
+      <p>A truck or car carries dozens of control units that watch the engine, brakes, battery and network. When something fails, they store a fault code. Reading it takes the right tool, and understanding it takes experience.</p>
+      <p>We work where vehicle electronics meets modern software. Embedded engineering gets the data out. AI helps explain it. DevOps and testing make sure every release can be trusted in a workshop.</p>
+    </div>
+  </div>
+</section>
+
+<section class="product" id="product">
+  <div class="wrap">
+    <div class="product-head">
+      <h2>The product we are developing</h2>
+      <p>A diagnostic assistant for workshops, fleets and drivers. It connects through the vehicle’s diagnostic port and turns raw codes into a repair plan.</p>
+      <p class="status"><span></span>In development</p>
+    </div>
+    <div class="scene">
+      <svg viewBox="0 0 760 520" role="img" aria-label="A car raised on a workshop lift, connected by cable to a laptop on a tool trolley">
+        <rect width="760" height="520" fill="#c9d8dc"/><rect y="420" width="760" height="100" fill="#93a9af"/>
+        <g fill="#dbe6e9"><rect x="40" y="36" width="190" height="120"/><rect x="285" y="36" width="190" height="120"/><rect x="530" y="36" width="190" height="120"/></g>
+        <g stroke="#a9bcc1" stroke-width="5"><path d="M135 36V156M40 96H230M380 36V156M285 96H475M625 36V156M530 96H720"/></g>
+        <rect x="120" y="60" width="30" height="372" fill="#0b3c49"/><rect x="560" y="60" width="30" height="372" fill="#0b3c49"/>
+        <rect x="100" y="424" width="70" height="14" fill="#082c36"/><rect x="540" y="424" width="70" height="14" fill="#082c36"/>
+        <svg x="20" y="76" width="670" height="234" viewBox="0 0 1200 420"><use href="#car" width="1200" height="420"/></svg>
+        <path d="M108 268H300V282H108ZM410 268H602V282H410Z" fill="#d62839"/><path d="M270 256h34v14h-34zM408 256h34v14h-34z" fill="#16242a"/>
+        <path d="M232 218C232 360 300 400 420 352" fill="none" stroke="#f2b705" stroke-width="5"/>
+        <rect x="222" y="208" width="22" height="16" rx="3" fill="#16242a"/>
+        <rect x="390" y="356" width="150" height="116" rx="4" fill="#d62839"/><path d="M390 384H540M390 412H540M390 440H540" stroke="#8f1523" stroke-width="3"/><g fill="#f4d5d8"><rect x="445" y="367" width="40" height="5"/><rect x="445" y="395" width="40" height="5"/><rect x="445" y="423" width="40" height="5"/></g><circle cx="408" cy="480" r="11" fill="#16242a"/><circle cx="522" cy="480" r="11" fill="#16242a"/>
+        <path d="M412 350H520L526 357H406Z" fill="#dfe8ea"/><rect x="414" y="280" width="104" height="70" rx="5" fill="#16242a"/><rect x="420" y="286" width="92" height="58" fill="#f3f6f7"/><rect x="427" y="293" width="34" height="9" fill="#d62839"/><path d="M427 311H500M427 320H486M427 329H494" stroke="#0b3c49" stroke-width="3"/>
+      </svg>
+      <ol>
+        <li><h3>Connect</h3><p>Plug an adapter into the diagnostic port: OBD-II on cars, J1939 on heavy trucks.</p></li>
+        <li><h3>Read</h3><p>Collect stored fault codes and live values from the vehicle’s control units.</p></li>
+        <li><h3>Explain</h3><p>AI groups related codes, suggests the likely cause and shows what it based that on.</p></li>
+        <li><h3>Repair</h3><p>Follow an ordered checklist, clear the code and save a report for the customer.</p></li>
+      </ol>
+    </div>
+    <dl class="users">
+      <div><dt>Workshops</dt><dd>Spend less time looking up codes and more time on the repair.</dd></div>
+      <div><dt>Fleet operators</dt><dd>See which trucks need attention before they stop on the road.</dd></div>
+      <div><dt>Drivers</dt><dd>Learn whether a warning light means stop now or book a visit.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="projects wrap" id="projects">
+  <h2>Projects</h2>
+  <article class="big">
+    <svg viewBox="0 0 900 340" role="img" aria-label="Two trucks and a car driving on a highway, sending status signals">
+      <rect width="900" height="340" fill="#cfe0e4"/><path d="M0 190 Q140 110 300 170 T620 140 T900 180V260H0Z" fill="#9dbac0"/><path d="M0 215 Q200 160 420 205 T900 200V270H0Z" fill="#6f959d"/>
+      <rect y="246" width="900" height="94" fill="#33484f"/><path d="M0 312H900" stroke="#f3f6f7" stroke-width="5" stroke-dasharray="50 34"/>
+      <svg x="20" y="128" width="400" height="140" viewBox="0 0 1200 420"><use href="#truck" width="1200" height="420"/></svg>
+      <svg x="425" y="160" width="250" height="100" viewBox="130 20 940 376"><use href="#car" width="1200" height="420"/></svg>
+      <svg x="690" y="128" width="400" height="140" viewBox="0 0 1200 420"><use href="#truck" width="1200" height="420"/></svg>
+      <g fill="none" stroke-width="5" stroke-linecap="round"><path stroke="#1d7a55" d="M212 112q16-16 32 0M200 100q28-28 56 0"/><path stroke="#c01f30" d="M534 140q16-16 32 0M522 128q28-28 56 0"/><path stroke="#1d7a55" d="M792 112q16-16 32 0M780 100q28-28 56 0"/></g>
+      <circle cx="228" cy="122" r="5" fill="#1d7a55"/><circle cx="550" cy="150" r="5" fill="#c01f30"/><circle cx="808" cy="122" r="5" fill="#1d7a55"/>
+    </svg>
+    <div><h3>Fleet health monitor</h3><p>One view of fault codes and service needs across every vehicle in a fleet, with the urgent ones first.</p><p class="tag">Planned</p></div>
+  </article>
+  <div class="pair">
+    <article>
+      <svg viewBox="0 0 520 300" role="img" aria-label="Phone showing a fault code explanation next to the front of a truck">
+        <rect width="520" height="300" fill="#f2b705"/>
+        <svg x="-40" y="-20" width="860" height="330" viewBox="0 0 1200 460" opacity=".95"><use href="#truck" width="1200" height="420"/></svg>
+        <rect x="330" y="26" width="140" height="256" rx="18" fill="#16242a"/><rect x="339" y="38" width="122" height="232" rx="9" fill="#f3f6f7"/>
+        <text x="351" y="70" class="svgt" font-size="20" fill="#c01f30">P0301</text><text x="351" y="90" class="svgt" font-size="10.5" fill="#0b3c49">Cylinder 1 misfire</text>
+        <path d="M351 106H447M351 117H436M351 128H442" stroke="#9fb3b8" stroke-width="4"/>
+        <g fill="none" stroke="#1d7a55" stroke-width="3"><path d="M352 156l5 5 9-11M352 182l5 5 9-11"/></g><rect x="352" y="202" width="12" height="12" fill="none" stroke="#9fb3b8" stroke-width="2"/><path d="M376 156H444M376 182H436M376 208H440" stroke="#0b3c49" stroke-width="4"/>
+        <rect x="351" y="234" width="98" height="22" rx="4" fill="#0b3c49"/>
+      </svg>
+      <h3>AI fault code assistant</h3><p>The core of our product: explains a code, its likely causes and the order to check them in.</p><p class="tag on">In development</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 520 300" role="img" aria-label="Electronic control unit on a test bench wired to an oscilloscope">
+        <rect width="520" height="300" fill="#0b3c49"/><rect y="236" width="520" height="64" fill="#082c36"/>
+        <rect x="40" y="130" width="180" height="108" rx="8" fill="url(#steel)"/><g stroke="#6b8288" stroke-width="5"><path d="M60 146V200M78 146V200M96 146V200M114 146V200M132 146V200M150 146V200M168 146V200M186 146V200"/></g><rect x="60" y="210" width="62" height="20" fill="#16242a"/><rect x="136" y="210" width="62" height="20" fill="#16242a"/><text x="130" y="122" text-anchor="middle" class="svgt" font-size="16" fill="#dfe8ea">ECU</text>
+        <g fill="none" stroke-width="5"><path stroke="#f2b705" d="M80 230C80 282 260 280 300 222"/><path stroke="#d62839" d="M104 230C104 268 250 268 300 208"/><path stroke="#5cc39a" d="M160 230C170 254 240 250 300 194"/></g>
+        <rect x="296" y="66" width="190" height="172" rx="10" fill="#dfe8ea"/><rect x="310" y="80" width="162" height="104" rx="3" fill="#082c36"/><path d="M310 106H472M310 132H472M310 158H472M350 80V184M391 80V184M432 80V184" stroke="#1d5361"/><path d="M314 116H336V98H352V116H384V98H392V116H408V98H440V116H468" fill="none" stroke="#f2b705" stroke-width="3"/><path d="M314 146H336V164H352V146H384V164H392V146H408V164H440V146H468" fill="none" stroke="#5cc39a" stroke-width="3"/><g fill="#6b8288"><circle cx="330" cy="210" r="11"/><circle cx="366" cy="210" r="11"/><circle cx="402" cy="210" r="11"/></g><rect x="434" y="202" width="34" height="16" rx="3" fill="#d62839"/>
+      </svg>
+      <h3>Virtual ECU test bench</h3><p>Simulated control units that replay real fault scenarios, so software is tested before it meets a vehicle.</p><p class="tag">Planned</p>
+    </article>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <p class="intro">The skills behind our product are also available for yours.</p>
+    <div class="loom">
+      <article style="--wire:#f2b705"><h3>Embedded</h3><p>Software close to the hardware, and the communication between control units.</p><ul><li>ECU software in C and C++</li><li>CAN, J1939 and UDS communication</li><li>Diagnostic adapters and gateways</li></ul></article>
+      <article style="--wire:#ef5b68"><h3>AI</h3><p>Models that help people decide, with answers they can check.</p><ul><li>Fault code explanation and search</li><li>Anomaly detection on vehicle data</li><li>Assistants grounded in your documents</li></ul></article>
+      <article style="--wire:#5cc39a"><h3>DevOps</h3><p>A repeatable path from a code change to a safe release.</p><ul><li>CI/CD pipelines</li><li>Docker, Kubernetes and cloud platforms</li><li>Monitoring and security checks</li></ul></article>
+      <article style="--wire:#8fc7ee"><h3>Software testing</h3><p>Evidence that the software works, from a single function to a full system.</p><ul><li>Test automation</li><li>API, integration and regression tests</li><li>Simulated vehicle testing</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="contact wrap" id="contact">
+  <h2>Run a workshop or a fleet?</h2>
+  <p>We are shaping the product now and want to hear which faults cost you the most time.</p>
+  <a class="btn" href="https://github.com/ivehiclediag-com">Find us on GitHub</a>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2027 iVehicleDiag</span><a href="#top">Back to top</a></div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
