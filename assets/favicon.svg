@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="iVehicleDiag"><defs><linearGradient id="lb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a5fe0"/><stop offset="1" stop-color="#22c3ff"/></linearGradient><linearGradient id="ls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c6da"/></linearGradient><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d5a8c"/><stop offset=".5" stop-color="#14294f"/><stop offset="1" stop-color="#081833"/></linearGradient></defs><rect width="64" height="64" rx="12" fill="#081833"/><g transform="translate(1.5 -7) scale(.17)"></g><g transform="translate(-4.5 -14) scale(.203)"><g stroke="#081833" stroke-width="6" stroke-linejoin="round">
-<path d="M70 288H112V322H70ZM248 288H290V322H248Z" fill="#46597d"/>
-<path d="M62 214L40 206Q34 198 44 194L68 198ZM298 214L320 206Q326 198 316 194L292 198Z" fill="url(#ls)"/>
-<path d="M58 232Q62 218 84 210L112 164Q118 154 132 152Q180 146 228 152Q242 154 248 164L276 210Q298 218 302 232L306 282Q306 304 286 306H74Q54 304 54 282Z" fill="url(#ls)"/>
-<path d="M98 210L122 170Q126 164 136 163Q180 158 224 163Q234 164 238 170L262 210Q180 200 98 210Z" fill="url(#lg)"/></g>
-<path d="M136 166H160L134 204L106 206Z" fill="#fff" opacity=".22"/>
-<path d="M66 236L122 250L116 262Q84 264 64 252ZM294 236L238 250L244 262Q276 264 296 252Z" fill="#22b4ff" stroke="#081833" stroke-width="5" stroke-linejoin="round"/>
-<path d="M88 276H272L256 298H104Z" fill="#081833"/><path d="M104 287H150L160 277L172 297L184 272L196 294L203 287H256" fill="none" stroke="#22b4ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
